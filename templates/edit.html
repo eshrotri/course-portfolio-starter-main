@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{% block title %} Edit Your Course {% endblock %}</h1>
+    <form method="POST">
+        <label for="name">Course Name</label>
+        <br>
+        <input type="text" name="name"
+               placeholder="Course title"
+               value="{{ request.form['name'] or course['name']}}"></input>
+        <br>
+
+        <label for="description">Course Description</label>
+        <br>
+        <textarea name="description"
+                  placeholder="Course description"
+                  >{{ request.form['description'] or course['description'] }}</textarea>
+        <br>
+
+        <label for="teacher">Teacher</label>
+        <br>
+        <textarea name="teacher"
+                  placeholder="Teacher Name"
+                  >{{ request.form['teacher'] or course['teacher']}}</textarea>
+        <br>
+        <label for="department">Department</label>
+        <br>
+        <textarea name="department"
+                  placeholder="Department (ex. Math)"
+                  >{{ request.form['department'] or course['department']}}</textarea>
+        <br>
+        <label for="semester">Semester</label>
+        <br>
+        <textarea name="semester"
+        placeholder="ex. Fall 2025"
+        >{{ request.form['semester'] or course['semester']}}</textarea>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+
+
+{% endblock %}

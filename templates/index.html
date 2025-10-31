@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Course Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+    <script src="{{ url_for('static',filename='script.js') }}" defer></script>
+
+</head>
+
+<body>
+    
+    <header>
+        <div class="container">
+            <h1>My High School Course Portfolio</h1>
+            <p class="subtitle">A collection of courses that have shaped my academic journey</p>
+        </div>
+    </header>
+    <a href="/create/">Click Me</a>
+    <main class="container">
+        <div class="courses-grid">
+            {% for course in courses %}
+            <div class="course-card" id="{{ course['id'] }}">
+                <div class="course-content">
+                    <h3 class="course-title">{{ course['name'] }}</h3>
+                    <div class="course-meta">
+                        <span class="department">{{course['department']}}</span>
+                        <span class="teacher">{{course['teacher']}}</span>
+                        <span class="semester">{{course['semester']}}</span>
+                    </div>
+                    <p class="course-description">
+                        {{course['description']}}
+                    </p>
+                    <div class="course-actions">
+                        <a href="{{ url_for('edit', id=course['id'])}}" title="Edit">&#9998;</a>
+                        <a href="#" title="Delete" class="delete-btn">&#128465;</a>
+                    </div>
+                </div>
+            </div>
+            {%endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+        </div>
+    </footer>
+</body>
+
+</html>
